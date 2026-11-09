@@ -1,11 +1,10 @@
 import { defineCollection } from 'astro:content';
 import { glob } from 'astro/loaders';
 import { z } from 'astro/zod';
-
-const contentDir = `${process.env.SAMPLE_CONTENT_DIR ?? './src/content'}/blog`
+import { contentDir } from './consts';
 
 const blog = defineCollection({
-	loader: glob({ base: contentDir, pattern: '**/*.{md,mdx}' }),
+	loader: glob({ base: `${contentDir}/blog`, pattern: '**/*.{md,mdx}' }),
 	// Type-check frontmatter using a schema
 	schema: ({ image }) =>
 		z.object({
